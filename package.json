@@ -1,0 +1,18 @@
+{
+  "name": "party-poker",
+  "private": true,
+  "version": "1.0.0",
+  "type": "module",
+  "description": "Private Texas Hold'em rooms for friends — reconnect support, host-set buy-ins, live win-odds",
+  "scripts": {
+    "start": "node server/index.js",
+    "test": "node test/engine.test.js && node test/integration.test.js"
+  },
+  "dependencies": {
+    "express": "^4.19.2",
+    "socket.io": "^4.7.5"
+  },
+  "devDependencies": {
+    "socket.io-client": "^4.7.5"
+  }
+}

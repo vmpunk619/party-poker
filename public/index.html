@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0" />
+  <title>Party Poker — private tables for friends</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <!-- ============ HOME ============ -->
+  <div id="view-home" class="view">
+    <div class="home-wrap">
+      <h1>♠ Party Poker</h1>
+      <p class="tagline">Private Texas Hold'em tables for friends — with reconnect, host-set buy-ins &amp; live win-odds.</p>
+
+      <div class="panels">
+        <div class="panel">
+          <h2>Create a table</h2>
+          <label>Your name <input id="create-name" maxlength="20" placeholder="e.g. Ravi" /></label>
+          <label>Starting chips (everyone gets this) <input id="cfg-stack" type="number" value="1000" min="100" /></label>
+          <div class="row2">
+            <label>Small blind <input id="cfg-sb" type="number" value="5" min="1" /></label>
+            <label>Big blind <input id="cfg-bb" type="number" value="10" min="2" /></label>
+          </div>
+          <div class="row2">
+            <label>Turn clock (sec) <input id="cfg-turn" type="number" value="30" min="10" max="120" /></label>
+            <label class="check"><input id="cfg-rebuy" type="checkbox" checked /> Allow rebuys</label>
+          </div>
+          <button id="btn-create" class="primary">Create table</button>
+        </div>
+
+        <div class="panel">
+          <h2>Join a table</h2>
+          <label>Your name <input id="join-name" maxlength="20" placeholder="e.g. Priya" /></label>
+          <label>Room code <input id="join-code" maxlength="5" placeholder="e.g. K7XPM" style="text-transform:uppercase" /></label>
+          <button id="btn-join" class="primary">Join table</button>
+          <p class="hint">The host decides everyone's starting chips — you just bring your name.</p>
+        </div>
+      </div>
+      <p id="home-error" class="error"></p>
+      <div id="resume-box" class="resume hidden">
+        <p>You have a seat at table <b id="resume-code"></b> as <b id="resume-name"></b>.</p>
+        <button id="btn-resume" class="primary">Rejoin your seat</button>
+        <button id="btn-forget" class="ghost">Forget it</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ============ TABLE ============ -->
+  <div id="view-table" class="view hidden">
+    <header class="topbar">
+      <span class="brand">♠ Party Poker</span>
+      <span class="roomcode">Room <b id="tb-code"></b> <button id="btn-copy" class="mini">copy invite</button></span>
+      <span class="blinds" id="tb-blinds"></span>
+      <button id="btn-leave" class="mini danger">Leave</button>
+    </header>
+
+    <main class="layout">
+      <section class="table-area">
+        <div class="felt" id="felt">
+          <div class="board" id="board"></div>
+          <div class="pot" id="pot"></div>
+          <div id="seats"></div>
+          <div id="result-banner" class="result hidden"></div>
+          <div id="lobby-overlay" class="lobby hidden">
+            <h2>Waiting to start…</h2>
+            <p id="lobby-info"></p>
+            <div id="lobby-players"></div>
+            <button id="btn-start" class="primary hidden">Start game</button>
+            <p id="lobby-wait" class="hint"></p>
+          </div>
+        </div>
+
+        <div class="odds hidden" id="odds">
+          <div class="odds-hand" id="odds-hand"></div>
+          <div class="odds-bar"><div class="odds-fill" id="odds-fill"></div><span class="odds-label" id="odds-label"></span></div>
+          <div class="odds-sub" id="odds-sub"></div>
+        </div>
+
+        <div class="actions hidden" id="actions">
+          <div class="timerbar"><div id="timer-fill"></div></div>
+          <div class="action-buttons">
+            <button id="btn-fold" class="act fold">Fold</button>
+            <button id="btn-check" class="act check">Check</button>
+            <button id="btn-call" class="act check">Call</button>
+            <button id="btn-raise" class="act raise">Raise</button>
+            <button id="btn-allin" class="act allin">All-in</button>
+          </div>
+          <div class="raise-row hidden" id="raise-row">
+            <input type="range" id="raise-slider" />
+            <input type="number" id="raise-amount" />
+            <button id="btn-raise-confirm" class="act raise">Raise to</button>
+          </div>
+        </div>
+
+        <div class="rebuy hidden" id="rebuy-box">
+          <span>You're out of chips.</span>
+          <button id="btn-rebuy" class="primary">Rebuy</button>
+        </div>
+      </section>
+
+      <aside class="sidebar">
+        <div class="log" id="log"></div>
+        <form id="chat-form" class="chatbox">
+          <input id="chat-input" maxlength="200" placeholder="Say something…" autocomplete="off" />
+          <button type="submit" class="mini">Send</button>
+        </form>
+      </aside>
+    </main>
+  </div>
+
+  <div id="toast" class="toast hidden"></div>
+
+  <script src="/socket.io/socket.io.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
